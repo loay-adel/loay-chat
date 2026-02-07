@@ -1,11 +1,29 @@
-import React from 'react'
+"use client"
+import React,{ useEffect, useState } from 'react'
 import {Search } from 'lucide-react';
 import Image from 'next/image';
+import { redirect } from 'next/navigation';
 const Maincontent = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    var isAuthintacted = window.localStorage.getItem("auth_token")
+    if(isAuthintacted){
+      setIsLoading(false)
+    }else{
+      redirect("/login")
+    }
+  });
+  if (isLoading) {
   return (
-    <div className='dark:bg-slate-50 text-gray-800 mt-4 p-4 min-h-[calc(100vh-88px)]
- '>
-        <div className='grid grid-cols-4 gap-10'>
+    <div className="flex items-center justify-center h-screen">
+      <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-500"></div>
+      <p className="ml-3">Loading...</p>
+    </div>
+  );
+  }
+  return (
+    <div className='dark:bg-slate-50 text-gray-800  p-4 min-h-screen '>
+        <div className='grid grid-cols-3 md:grid-cols-4 gap-10  '>
             <div >
                 <div className='flex gap-2 justify-between '>
                 <h1 className='text-2xl font-bold'>Messages</h1>
@@ -20,7 +38,7 @@ const Maincontent = () => {
                                 <span className='p-1'>Famiely</span>
                             </div>
 
-<div className="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<div className="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer ">
 
   {/* Avatar */}
   <Image
@@ -54,7 +72,7 @@ const Maincontent = () => {
 
 
             </div>
-            <div className=' bg-red-400 col-span-3 min-h-full rounded-2xl p-4'>
+            <div className=' bg-red-400 col-span-2 md:col-span-3 min-h-full rounded-2xl p-4'>
                 hi
             </div>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Lock, Shield, MessageSquare, Zap, Users, Globe } from 'lucide-react';
-
+import Link from 'next/link';
 const Main = () => {
   return (
     <div className="min-h-[300vh] bg-linear-to-b from-slate-50 to-white text-gray-800">
@@ -21,10 +21,12 @@ const Main = () => {
               secure, and accessible only to you and your recipients.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
+              <Link href="/login">
+              <button className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium cursor-pointer">
                 Create Free Account
               </button>
-              <button className="px-8 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition font-medium">
+              </Link>
+              <button className="px-8 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition font-medium cursor-not-allowed " disabled>
                 Learn More
               </button>
             </div>
@@ -234,9 +236,11 @@ const Main = () => {
             <p className="text-lg opacity-90 mb-8 max-w-2xl mx-auto">
               Join thousands of users who trust us with their private conversations.
             </p>
-            <button className="px-10 py-4 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition font-bold text-lg">
+            <Link href="/login">
+            <button className="px-10 py-4 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition font-bold text-lg cursor-pointer">
               Get Started For Free
             </button>
+            </Link>
             <p className="mt-6 text-sm opacity-80">
               No credit card required • 30-day free trial • Cancel anytime
             </p>
